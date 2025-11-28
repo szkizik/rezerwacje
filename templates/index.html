@@ -1,0 +1,184 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<section class="hero">
+  <h2>Profesjonalna oprawa muzyczna i łatwy system rezerwacji online dla każdego wydarzenia</h2>
+  <div class="cta">
+    <a class="btn" href="#rezerwacja">Zarezerwuj termin</a>
+    <a class="btn btn-secondary" href="#oferta">Zobacz ofertę</a>
+  </div>
+</section>
+
+<section id="dlaczego" class="split">
+  <div>
+    <h3>Dlaczego warto wybrać profesjonalnego DJ-a na imprezę?</h3>
+    <ul>
+      <li><strong>Muzyka to serce imprezy:</strong> Od wesela po urodziny i eventy firmowe – odpowiednia muzyka tworzy niezapomnianą atmosferę i sprawia, że goście bawią się do białego rana.</li>
+      <li><strong>Doświadczenie i elastyczność:</strong> Dopasowanie playlisty do każdego gustu i okazji, uwzględniając różne pokolenia gości i ich muzyczne preferencje.</li>
+      <li><strong>Profesjonalne przygotowanie:</strong> Kompleksowa obsługa – sprzęt nagłośnieniowy, oświetlenie sceniczne i dbałość o każdy detal.</li>
+    </ul>
+  </div>
+  <div class="image">
+    <img alt="DJ na Twoją imprezę" src="https://cdn.gamma.app/9deu9lp9f1jjio1/generated-images/MFAljgxXABpDNsQ7TCK5E.png">
+  </div>
+</section>
+
+<section id="o-mnie">
+  <h3>Poznaj mnie – Twój DJ z pasją i doświadczeniem</h3>
+  <p>Setki udanych imprez w całej Polsce. Od kameralnych przyjęć rodzinnych po wielkie bale i eventy firmowe – każde wydarzenie traktuję indywidualnie, dbając o wyjątkowy klimat i zadowolenie gości.</p>
+  <h4>Wszechstronność muzyczna</h4>
+  <ul>
+    <li>Klasyki lat 80. i 90. – nostalgiczne hity</li>
+    <li>Disco, house, techno – energetyczne brzmienia</li>
+    <li>Najnowsze przeboje – aktualne trendy</li>
+    <li>Muzyka na życzenie – spełniam oczekiwania</li>
+  </ul>
+  <p>Profesjonalny sprzęt najwyższej jakości gwarantuje doskonałe brzmienie i spektakularne efekty świetlne, które tworzą niepowtarzalny klimat.</p>
+</section>
+
+<section id="jak-dzialam">
+  <h3>Jak działam? Prosty i wygodny system rezerwacji online</h3>
+  <ol>
+    <li><strong>Sprawdź dostępność w kalendarzu:</strong> Aktualizowany na bieżąco kalendarz pozwala wybrać dogodny termin i zobaczyć wolne daty.</li>
+    <li><strong>Wypełnij formularz rezerwacji:</strong> Podaj datę, miejsce i rodzaj imprezy – im więcej szczegółów, tym lepiej dopasuję ofertę.</li>
+    <li><strong>Otrzymaj potwierdzenie:</strong> Szybko otrzymasz potwierdzenie wraz ze szczegółami współpracy i harmonogramem.</li>
+  </ol>
+  <p>Cały proces jest bezproblemowy i zajmuje zaledwie kilka minut – żadnych zbędnych formalności, tylko konkretne działanie!</p>
+</section>
+
+<section id="oferta">
+  <h3>Co zawiera moja oferta?</h3>
+  <ul>
+    <li><strong>Indywidualne konsultacje muzyczne:</strong> Wspólnie ustalamy playlistę i styl dopasowany do charakteru imprezy.</li>
+    <li><strong>Pełne nagłośnienie i oświetlenie:</strong> Sprzęt dostosowany do wielkości sali i charakteru wydarzenia.</li>
+    <li><strong>Animacje i prowadzenie imprezy:</strong> Prowadzę zabawy i dbam o dynamiczny przebieg całego wydarzenia.</li>
+  </ul>
+  <p><strong>Bonus:</strong> Do każdej rezerwacji dołączam bezpłatną konsultację przedimprezową.</p>
+</section>
+
+<section id="kalendarz">
+  <h3>Kalendarz dostępności</h3>
+  <ul>
+    <li><strong>Wolne terminy na bieżąco:</strong> Kalendarz pokazuje aktualne wolne daty.</li>
+    <li><strong>Szybki wybór daty i godziny:</strong> Intuicyjny system – kliknij wolny dzień i wypełnij krótki formularz.</li>
+  </ul>
+  <div class="calendar-placeholder">
+    <div id="calendar"></div>
+<form id="rezerwacja" action="{{ url_for('rezerwacja') }}" method="post" class="card">
+      <h4>Formularz rezerwacji</h4>
+      <label>Imię i nazwisko
+        <input type="text" name="imie" required>
+      </label>
+      <label>Email
+        <input type="email" name="email" required>
+      </label>
+      <label>Telefon
+        <input type="tel" name="telefon" required>
+      </label>
+      <div class="grid-2">
+        <label>Data
+          <input type="date" name="data" required>
+        </label>
+        <label>Rodzaj imprezy
+          <select name="rodzaj" required>
+            <option value="wesele">Wesele</option>
+            <option value="urodziny">Urodziny</option>
+            <option value="event firmowy">Event firmowy</option>
+            <option value="inne">Inne</option>
+          </select>
+        </label>
+      </div>
+      <label>Miejsce (miasto / sala)
+        <input type="text" name="miejsce" required>
+      </label>
+      <label>Uwagi / preferencje muzyczne
+        <textarea name="uwagi" rows="4" placeholder="Lista życzeń, szczegóły techniczne, godziny..."></textarea>
+      </label>
+      <button type="submit" class="btn">Wyślij rezerwację</button>
+    </form>
+  </div>
+</section>
+
+<section id="umowa" class="split">
+  <div>
+    <h3>Bezpieczeństwo i jasne zasady – wzór umowy zlecenia</h3>
+    <p><strong>Umowa chroniąca obie strony:</strong> Jasno określa zakres usług, terminy i odpowiedzialności.</p>
+    <h4>Co zawiera umowa?</h4>
+    <ul>
+      <li>Dokładny zakres usług DJ-skich</li>
+      <li>Warunki płatności i wysokość zaliczki</li>
+      <li>Zasady odwołania i elastyczne warunki</li>
+      <li>Odpowiedzialność za sprzęt i czas trwania</li>
+    </ul>
+    <a class="btn btn-secondary" href="#" aria-disabled="true">Pobierz wzór umowy PDF</a>
+    <p><strong>Ważne:</strong> Przed rezerwacją warto zapoznać się z warunkami umowy.</p>
+  </div>
+  <div class="image">
+    <img alt="Sprzęt i oświetlenie" src="https://cdn.gamma.app/9deu9lp9f1jjio1/generated-images/DZhhjyxxjWOY0f9T7tGu0.png">
+  </div>
+</section>
+
+<section id="opinie" class="stats">
+  <h3>Opinie zadowolonych klientów</h3>
+  <div class="grid-2">
+    <blockquote>
+      <p>„DJ sprawił, że nasze wesele było niezapomniane – muzyka idealnie dobrana, goście bawili się świetnie!”</p>
+      <footer>Anna i Michał – Warszawa</footer>
+    </blockquote>
+    <blockquote>
+      <p>„Profesjonalizm i świetna atmosfera na firmowym evencie. Polecam każdemu!”</p>
+      <footer>Karolina – Kraków</footer>
+    </blockquote>
+    <blockquote>
+      <p>„Rezerwacja przez kalendarz była szybka i bezproblemowa, a DJ punktualny i bardzo kontaktowy.”</p>
+      <footer>Tomasz – Poznań</footer>
+    </blockquote>
+  </div>
+  <div class="numbers">
+    <div><strong>500+</strong><span>Udanych imprez</span></div>
+    <div><strong>98%</strong><span>Zadowolonych klientów</span></div>
+    <div><strong>15</strong><span>Lat doświadczenia</span></div>
+  </div>
+</section>
+
+<section id="faq">
+  <h3>Najczęściej zadawane pytania</h3>
+  <details>
+    <summary>Czy mogę wybrać własne utwory?</summary>
+    <p>Oczywiście! Ustalamy playlistę indywidualnie – możesz przesłać listę życzeń, a ja zadbam o płynne wplecenie ich w program.</p>
+  </details>
+  <details>
+    <summary>Czy zapewniasz sprzęt?</summary>
+    <p>Tak, przywożę profesjonalny sprzęt nagłośnieniowy i oświetleniowy dostosowany do wielkości sali i rodzaju imprezy.</p>
+  </details>
+  <details>
+    <summary>Jak wygląda płatność?</summary>
+    <p>Zaliczka przy rezerwacji (zazwyczaj 30–50% wartości usługi), reszta po zakończeniu imprezy lub zgodnie z umową.</p>
+  </details>
+  <details>
+    <summary>Co jeśli impreza się odwoła?</summary>
+    <p>Oferuję elastyczne warunki anulacji – im wcześniej poinformujesz o odwołaniu, tym korzystniejsze warunki zwrotu zaliczki.</p>
+  </details>
+  <details>
+    <summary>Czy prowadzisz imprezy poza miastem?</summary>
+    <p>Tak! Obsługuję imprezy w całej Polsce. Koszt dojazdu ustalam indywidualnie.</p>
+  </details>
+  <details>
+    <summary>Ile trwa typowa impreza?</summary>
+    <p>Standardowo 4–6 godzin, ale czas dostosowuję elastycznie – także całonocne zabawy weselne.</p>
+  </details>
+</section>
+
+<section id="kontakt" class="contact">
+  <h3>Skontaktuj się i zarezerwuj termin już dziś!</h3>
+  <div class="grid-2">
+    <div>
+      <p>📞 Zadzwoń: <strong>+48 730 80 70 70</strong></p>
+      <p>Godziny: Pon.–Pt. 10:00–20:00 • Sob.–Nd. 12:00–18:00</p>
+      <p>✉️ Napisz: <strong>kontakt@djimpreza.pl</strong></p>
+      <p>📅 Zarezerwuj online: sprawdź kalendarz dostępności i wybierz dogodny termin</p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

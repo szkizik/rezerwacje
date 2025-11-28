@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Edytuj rezerwację</h2>
+
+<form action="{{ url_for('edit_rezerwacja', id=r.id) }}" method="post" class="card"
+    style="max-width: 600px; margin: 0 auto;">
+    <div style="margin-bottom: 1rem;">
+        <label for="imie">Imię i nazwisko</label>
+        <input type="text" name="imie" id="imie" value="{{ r.imie }}" required>
+    </div>
+
+    <div style="margin-bottom: 1rem;">
+        <label for="email">Email</label>
+        <input type="email" name="email" id="email" value="{{ r.email }}" required>
+    </div>
+
+    <div style="margin-bottom: 1rem;">
+        <label for="telefon">Telefon</label>
+        <input type="text" name="telefon" id="telefon" value="{{ r.telefon }}" required>
+    </div>
+
+    <div style="margin-bottom: 1rem;">
+        <label for="rodzaj">Rodzaj imprezy</label>
+        <select name="rodzaj" id="rodzaj" required>
+            <option value="18-tka" {% if r.rodzaj=='18-tka' %}selected{% endif %}>18-tka</option>
+            <option value="Urodziny" {% if r.rodzaj=='Urodziny' %}selected{% endif %}>Urodziny</option>
+            <option value="Wesele" {% if r.rodzaj=='Wesele' %}selected{% endif %}>Wesele</option>
+            <option value="Inne" {% if r.rodzaj=='Inne' %}selected{% endif %}>Inne</option>
+        </select>
+    </div>
+
+    <div style="margin-bottom: 1rem;">
+        <label for="miejsce">Miejsce</label>
+        <select name="miejsce" id="miejsce" required>
+            <option value="Sala Główna" {% if r.miejsce=='Sala Główna' %}selected{% endif %}>Sala Główna</option>
+            <option value="Ogród" {% if r.miejsce=='Ogród' %}selected{% endif %}>Ogród</option>
+            <option value="VIP Room" {% if r.miejsce=='VIP Room' %}selected{% endif %}>VIP Room</option>
+        </select>
+    </div>
+
+    <div style="margin-bottom: 1rem;">
+        <label for="data">Data</label>
+        <input type="datetime-local" name="data" id="data" value="{{ r.start }}" required>
+    </div>
+
+    <div style="margin-bottom: 1rem;">
+        <label for="uwagi">Uwagi</label>
+        <textarea name="uwagi" id="uwagi" rows="3">{{ r.uwagi }}</textarea>
+    </div>
+
+    <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+        <a href="{{ url_for('admin_rezerwacje') }}" class="btn btn-secondary">Anuluj</a>
+        <button type="submit" class="btn">Zapisz zmiany</button>
+    </div>
+</form>
+{% endblock %}
